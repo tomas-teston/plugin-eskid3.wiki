@@ -4,6 +4,8 @@ En este apartado se describe la configuración necesaria para poder poder genera
 
 Configuración necesaria | Configuración utilizada
 ------------ | -------------
-NodeJS | Content from cell 2
-Content in the first column | Content in the second column
+NodeJS | NodeJs versión 2
+AngularJS | AngularJs versión 1
+
+
 
