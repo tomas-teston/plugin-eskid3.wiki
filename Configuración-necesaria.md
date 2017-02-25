@@ -4,8 +4,8 @@ En este apartado se describe la configuración necesaria para poder poder genera
 
 Configuración necesaria | Configuración utilizada
 ------------ | -------------
-NodeJS | NodeJs versión 2
-AngularJS | AngularJs versión 1
+NodeJS | NodeJS versión 6,9,1
+Sistema operativo Linux o MAC | MAC OS - Mavericks (10.9.5) 
 
 
 
