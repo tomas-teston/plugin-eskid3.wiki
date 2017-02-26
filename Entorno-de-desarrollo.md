@@ -48,3 +48,23 @@ Este comando no solo descarga Elasticsearch si no que lo ejecuta. Para comprobar
  }
 ```
 
+###Cargar datos en Elasticsearch
+Para cargar datos en Elasticsearch hay que crear un índice (índex) en el que se introducirán los datos. La muestra que se utilizará la proporcionada Kibana (Shakespeare.json). Con el fin de hacer el mejor uso de Kibana se realiza una asignación 
+Una vez tenemos elasticsearch funcionando debemos crear un índice (index) en el que introducir los datos. Para ello vamos a utilizar como muestra de datos todas las obras de Shakespeare. Con el fin de hacer el mejor uso de Kibana realizamos una asignación de los datos que tendrá el índice (en este caso solo vamos a mapear de forma explícita los siguientes campos: “speaker” y “play_name”).
+
+Para realizarlo debemos ejecutar el siguiente comando en nuestra terminal (estando elasticsearch funcionando y escuchando las peticiones).
+curl -XPUT http://localhost:9200/shakespeare -d '
+{
+ "mappings" : {
+  "_default_" : {
+   "properties" : {
+    "speaker" : {"type": "string", "index" : "not_analyzed" },
+    "play_name" : {"type": "string", "index" : "not_analyzed" },
+    "line_id" : { "type" : "integer" },
+    "speech_number" : { "type" : "integer" }
+   }
+  }
+ }
+}';
+Si todo ha ido bien, tendremos nuestro índice creado. Ahora vamos a descargarnos los datos .json para introducirlos en el índice de la siguiente dirección: https://www.elastic.co/guide/en/kibana/3.0/snippets/shakespeare.json
+Los importamos en nuestra instancia local de elasticsearch con el siguiente comando: curl - XPUT localhost : 9200 / _bulk -- data - binary @shakespeare 
