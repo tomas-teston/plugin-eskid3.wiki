@@ -25,5 +25,26 @@ En este apartado se describe que procedimientos hay que seguir para tener listo 
 Para poder desarrollar plugins es necesario tener una instancia local de Kibana instalada en local. La versión de Kibana que se utiliza en este proyecto para desarrollar las pruebas es la 6.0.0 disponible en el repositorio GitHub de [elastic/kibana](https://github.com/elastic/kibana/). Clonamos el proyecto utilizando Git (`git clon [URL PROYECTO GITHUB]`) o descargando el .zip directamente.
 
 ###Instalar las dependencias en Kibana
-Después de descargar Kibana se instalan las dependencias descritas en el archivo 'package.json' en el apartado 'devDependencies' utilizando Node Package Manager (NPM) para que Kibana funcione correctamente. Para ello ejecutamos el siguiente comando: `npm install`
+Después de descargar Kibana se instalan las dependencias descritas en el archivo 'package.json' en el apartado 'devDependencies' utilizando Node Package Manager (NPM) para que Kibana funcione correctamente. Para ello ejecutamos el siguiente comando: `npm instalo`
+
+###Poniendo en marcha la versión de Elasticsearch apropiada
+El proyecto de Kibana que nos hemos descargado nos permite descargar la versión de Elasticsearch adecuada. Para poder descargarla basta con situarse con la terminal en la carpeta del proyecto y ejecutar el siguiente comando: `npm run elasticsearch`.
+
+Este comando no solo descarga Elasticsearch si no que lo ejecuta. Para comprobar que todo está funcionando correctamente accedemos a la siguiente dirección con nuestro navegador: http://localhost:9200. Si todo ha ido bien devolverá lo siguiente:
+
+```JSON
+ {
+  "name" : "REZ6-tC",
+  "cluster_name" : "elasticsearch",
+  "cluster_uuid" : "5jVe9FVKQSyzWphXbkJA1Q",
+  "version" : {
+    "number" : "6.0.0-alpha1",
+    "build_hash" : "32e6fcf",
+    "build_date" : "2016-11-23T15:57:31.884Z",
+    "build_snapshot" : true,
+    "lucene_version" : "6.3.0"
+  },
+  "tagline" : "You Know, for Search"
+ }
+```
 
