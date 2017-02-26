@@ -14,6 +14,8 @@
 
 ***
 >__NOTA IMPORTANTE:__ Añadir a las variables del sistema la variable JAVA_HOME cuyo valor sea la dirección donde se encuentre instalado Java Development Kit (JDK) (Ver instrucciones).
+***
 >__NOTA IMPORTANTE:__ Si tenemos una máquina de 32 bits es posible que tengamos que modificar el heap máximo y mínimo de Java. Para realizar esto añadimos a las variables del sistema una variable con nombre _JAVA_OPTIONS y la asociamos el valor: -Xmx512m -Xms512m.
+***
 
  
