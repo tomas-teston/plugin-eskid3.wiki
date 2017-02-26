@@ -7,7 +7,7 @@ Para este proyecto se utilizo la siguiente configuración:
 * Peticiones HTTP: curl (v. 7.49.0) o POST-MAN
 * Java: (v. 1.8) 
 * NodeJS (v 6.9.1)
-* NPM (v. 3.10.9)
+* Node Package Manager [NPM] (v. 3.10.9)
 * Git (2.10.1)
 * Elasticsearch (v. 6.0.0)
 * Kibana (v. 6.0.0)
@@ -23,5 +23,12 @@ En este apartado se describe que procedimientos hay que seguir para tener listo 
 
 ###Descargar Kibana
 Para poder desarrollar plugins es necesario tener una instancia local de Kibana instalada en local. La versión de Kibana que se utiliza en este proyecto para desarrollar las pruebas es la 6.0.0 disponible en el repositorio GitHub de [elastic/kibana](https://github.com/elastic/kibana/). Clonamos el proyecto utilizando Git o descargando el .zip directamente.
+
+###Instalar las dependencias en Kibana
+Después de descargar Kibana se instalan las dependencias descritas en el archivo 'package.json' en el apartado 'devDependencies' utilizando Node Package Manager (NPM) para que Kibana funcione correctamente. Para ello ejecutamos el siguiente comando: `npm install`
+
+
+
+
 
  
