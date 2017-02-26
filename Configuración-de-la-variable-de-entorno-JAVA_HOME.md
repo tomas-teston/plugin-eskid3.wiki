@@ -14,10 +14,9 @@ En el caso de que la dirección de instalación de Java contenga espacios debemo
 
 ### Linux (Unix) - Mac OS
 1. En la línea de comandos (Botón Windows + r; Teclear CMD y ejecutar), ejecute el siguiente comando: `vi~/.bash_profile`
+
 2. Para establecer la variable ejecute la siguiente orden en la terminal para indicar la dirección del **java_path** donde se encuentre el JRE instalado.
-`export JAVA_HOME=vía de acceso_java`
-`export PATH=$JAVA_HOME/bin:$PATH`
-3. Guarde y cierre el perfil .bash y ejecute el siguiente comando en el terminal para aplicar los cambios:
-`source ~/.bash_profile`
-4. Para verificar que se ha definido la variable de entorno de sistema JAVA_HOME correctamente abra una nueva terminal y ejecute lo siguiente:
-`echo $JAVA_HOME`
+ 1. `export JAVA_HOME=vía de acceso_java`
+ 2. `export PATH=$JAVA_HOME/bin:$PATH`
+3. Guarde y cierre el perfil .bash y ejecute el siguiente comando en el terminal para aplicar los cambios:`source ~/.bash_profile`
+4. Para verificar que se ha definido la variable de entorno de sistema JAVA_HOME correctamente abra una nueva terminal y ejecute lo siguiente:`echo $JAVA_HOME`
