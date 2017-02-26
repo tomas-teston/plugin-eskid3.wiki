@@ -1,5 +1,5 @@
-**Para este proyecto se utilizo la siguiente configuración:**
-
+## **Configuración**
+Para este proyecto se utilizo la siguiente configuración:
 * Hardware: MacBook Air 13’  (v.2013 - 1.7GHz Intel Core I5, 8GB DDR3 SDRAM, 256GB SSD)
 * Sistema operativo: Mac OS Mavericks (v. 10.9.5)
 * Gráficos: Intel HD Graphics 5000 1536 MB
@@ -17,5 +17,11 @@
 ***
 >__NOTA IMPORTANTE:__ Si tenemos una máquina de 32 bits es posible que tengamos que modificar el heap máximo y mínimo de Java. Para realizar esto añadimos a las variables del sistema una variable con nombre _JAVA_OPTIONS y la asociamos el valor: -Xmx512m -Xms512m.
 ***
+
+## **Preparación del entorno**
+En este apartado se describe que procedimientos hay que seguir para tener listo todo lo necesario para comenzar a desarrollar plugins en Kibana.
+
+###Descargar Kibana
+Para poder desarrollar plugins es necesario tener una instancia local de Kibana instalada en local. La versión de Kibana que se utiliza en este proyecto para desarrollar las pruebas es la 6.0.0 disponible en el repositorio GitHub de [elastic/kibana](https://github.com/elastic/kibana/). Clonamos el proyecto utilizando Git o descargando el .zip directamente.
 
  
