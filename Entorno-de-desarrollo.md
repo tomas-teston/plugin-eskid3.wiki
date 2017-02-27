@@ -1,4 +1,4 @@
-## **Configuración**
+# **Configuración**
 Para este proyecto se utilizo la siguiente configuración:
 * Hardware: MacBook Air 13’  (v.2013 - 1.7GHz Intel Core I5, 8GB DDR3 SDRAM, 256GB SSD)
 * Sistema operativo: Mac OS Mavericks (v. 10.9.5)
@@ -18,16 +18,16 @@ Para este proyecto se utilizo la siguiente configuración:
 >__NOTA IMPORTANTE:__ Si tenemos una máquina de 32 bits es posible que tengamos que modificar el heap máximo y mínimo de Java. Para realizar esto añadimos a las variables del sistema una variable con nombre _JAVA_OPTIONS y la asociamos el valor: -Xmx512m -Xms512m.
 ***
 
-## **Preparación del entorno**
+# **Preparación del entorno**
 En este apartado se describe que procedimientos hay que seguir para tener listo todo lo necesario para comenzar a desarrollar plugins en Kibana.
 
-###Descargar Kibana
+## Descargar Kibana
 Para poder desarrollar plugins es necesario tener una instancia local de Kibana instalada en local. La versión de Kibana que se utiliza en este proyecto para desarrollar las pruebas es la 6.0.0 disponible en el repositorio GitHub de [elastic/kibana](https://github.com/elastic/kibana/). Clonamos el proyecto utilizando Git (`git clon [URL PROYECTO GITHUB]`) o descargando el .zip directamente.
 
-###Instalar las dependencias en Kibana
+## Instalar las dependencias en Kibana
 Después de descargar Kibana se instalan las dependencias descritas en el archivo 'package.json' en el apartado 'devDependencies' utilizando Node Package Manager (NPM) para que Kibana funcione correctamente. Para ello ejecutamos el siguiente comando: `npm instalo`
 
-###Poniendo en marcha la versión de Elasticsearch apropiada
+## Poniendo en marcha la versión de Elasticsearch apropiada
 El proyecto de Kibana que nos hemos descargado nos permite descargar la versión de Elasticsearch adecuada. Para poder descargarla basta con situarse con la terminal en la carpeta del proyecto y ejecutar el siguiente comando: `npm run elasticsearch`.
 
 Este comando no solo descarga Elasticsearch si no que lo ejecuta. Para comprobar que todo está funcionando correctamente accedemos a la siguiente dirección con nuestro navegador: http://localhost:9200. Si todo ha ido bien devolverá lo siguiente:
@@ -48,7 +48,7 @@ Este comando no solo descarga Elasticsearch si no que lo ejecuta. Para comprobar
  }
 ```
 
-###Cargar datos en Elasticsearch
+## Cargar datos en Elasticsearch
 Antes de introducir datos en Elasticsearch se necesita crear un índice (índex) en el que se introducirán los datos. Para hacer esto se realiza una asignación del esquema de los datos que tendrá el índice (en este caso se mapea de forma explícita los siguientes campos: “speaker” y “play_name”) realizando una petición HTTP a Elasticsearch (se da por hecho que está lanzado Elasticsearch) con CURL ejecutando el siguiente comando:
 
 ```JSON
@@ -77,7 +77,7 @@ yellow open   bank                  5   1       1000            0    418.2kb    
 yellow open   shakespeare           5   1     111396            0     17.6mb    
 ```
 
-###Seleccionando un index en Kibana.
+## Seleccionando un index en Kibana.
 Para poder seleccionar un index en Kibana tenemos que iniciar Kibana. Para ello, se selecciona la carpeta Kibana/bin y se ejecuta el archivo con nombre “Kibana” (Se da por hecho que Elasticsearch está lanzado antes de ejecutar Kibana). Debería devolver lo siguiente (Nota: es un proceso que suele tardar varios minutos):
 
 ```
