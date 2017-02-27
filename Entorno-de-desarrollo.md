@@ -93,6 +93,10 @@ Para poder seleccionar un index en Kibana tenemos que iniciar Kibana. Para ello,
   log   [18:53:33.431] [info][status][ui settings] Status changed from yellow to green - Ready
 ```
 
+Para arrancar Kibana se accede a la siguiente URL: `localhost:5601`. Se muestra el panel de Kibana en el navegador. Para definir el índice en Kibana se accede a la opción "management" en el menú situado en la parte izquierda del panel. Dentro de "management" se selecciona "Index Patterns" y posteriormente el botón "add new". Se coloca en "Index name or pattern" el nombre del index que se creo anteriormente y se deshabilita la opción "Index contains time-based events".
+
+***
+>NOTA: Cuando se define un índice debe coincidir con el nombre que se le dio en Elasticsearch (y por lo tanto debe existir). Además, el índice debe contener datos.
 
 
 
