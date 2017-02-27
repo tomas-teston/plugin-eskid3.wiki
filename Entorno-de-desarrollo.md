@@ -49,10 +49,9 @@ Este comando no solo descarga Elasticsearch si no que lo ejecuta. Para comprobar
 ```
 
 ###Cargar datos en Elasticsearch
-Para cargar datos en Elasticsearch hay que crear un índice (índex) en el que se introducirán los datos. La muestra que se utilizará la proporcionada Kibana (Shakespeare.json). Con el fin de hacer el mejor uso de Kibana se realiza una asignación 
-Una vez tenemos elasticsearch funcionando debemos crear un índice (index) en el que introducir los datos. Para ello vamos a utilizar como muestra de datos todas las obras de Shakespeare. Con el fin de hacer el mejor uso de Kibana realizamos una asignación de los datos que tendrá el índice (en este caso solo vamos a mapear de forma explícita los siguientes campos: “speaker” y “play_name”).
+Antes de introducir datos en Elasticsearch se necesita crear un índice (índex) en el que se introducirán los datos. Para hacer esto se realiza una asignación del esquema de los datos que tendrá el índice (en este caso se mapea de forma explícita los siguientes campos: “speaker” y “play_name”) realizando una petición HTTP a Elasticsearch (se da por hecho que está lanzado Elasticsearch) con CURL ejecutando el siguiente comando:
 
-Para realizarlo debemos ejecutar el siguiente comando en nuestra terminal (estando elasticsearch funcionando y escuchando las peticiones).
+```JSON
 curl -XPUT http://localhost:9200/shakespeare -d '
 {
  "mappings" : {
@@ -66,5 +65,34 @@ curl -XPUT http://localhost:9200/shakespeare -d '
   }
  }
 }';
-Si todo ha ido bien, tendremos nuestro índice creado. Ahora vamos a descargarnos los datos .json para introducirlos en el índice de la siguiente dirección: https://www.elastic.co/guide/en/kibana/3.0/snippets/shakespeare.json
-Los importamos en nuestra instancia local de elasticsearch con el siguiente comando: curl - XPUT localhost : 9200 / _bulk -- data - binary @shakespeare 
+```
+
+A continuación, se carga la muestra de ejemplo que nos proporciona Kibana ([Shakespeare.json](https://download.elastic.co/demos/kibana/gettingstarted/shakespeare.json)). Para eso se realiza una petición HTTP a Elasticsearch con los datos que se han descargado ejecutando el siguiente comando en la terminal: `curl - XPUT localhost : 9200 / _bulk -- data - binary @shakespeare `
+
+Para comprobar que todo ha ido correctamente se ejecuta el siguiente comando en la terminal: `curl 'localhost:9200/_cat/indices?v'`. Debería devolver lo siguiente (en el que aparece el index shakespeare creado):
+
+```
+health status index               pri rep docs.count docs.deleted store.size pri.store.size
+yellow open   bank                  5   1       1000            0    418.2kb        418.2kb
+yellow open   shakespeare           5   1     111396            0     17.6mb    
+```
+
+###Seleccionando un index en Kibana.
+Para poder seleccionar un index en Kibana tenemos que iniciar Kibana. Para ello, se selecciona la carpeta Kibana/bin y se ejecuta el archivo con nombre “Kibana” (Se da por hecho que Elasticsearch está lanzado antes de ejecutar Kibana). Debería devolver lo siguiente (Nota: es un proceso que suele tardar varios minutos):
+
+```
+  log   [18:52:02.469] [info][optimize] Optimizing and caching bundles for kibana, timelion, sense-tests and status_page. This may take a few minutes
+  log   [18:53:32.898] [info][optimize] Optimization of bundles for kibana, timelion, sense-tests and status_page complete in 90.42 seconds
+  log   [18:53:32.955] [info][status][plugin:kibana@6.0.0-alpha1] Status changed from uninitialized to green - Ready
+  log   [18:53:33.038] [info][status][plugin:elasticsearch@6.0.0-alpha1] Status changed from uninitialized to yellow - Waiting for Elasticsearch
+  log   [18:53:33.076] [info][status][plugin:console@6.0.0-alpha1] Status changed from uninitialized to green - Ready
+  log   [18:53:33.404] [info][status][plugin:timelion@6.0.0-alpha1] Status changed from uninitialized to green - Ready
+  log   [18:53:33.412] [info][listening] Server running at http://localhost:5601
+  log   [18:53:33.414] [info][status][ui settings] Status changed from uninitialized to yellow - Elasticsearch plugin is yellow
+  log   [18:53:33.430] [info][status][plugin:elasticsearch@6.0.0-alpha1] Status changed from yellow to green - Kibana index ready
+  log   [18:53:33.431] [info][status][ui settings] Status changed from yellow to green - Ready
+```
+
+
+
+
