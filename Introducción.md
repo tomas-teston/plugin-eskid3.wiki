@@ -1,11 +1,11 @@
-## ¿Qué es Kibana?
+# ¿Qué es Kibana?
 Kibana es un proyecto Open Source perteneciente a Elastic. Esta herramienta nos permite explorar y visualizar los datos indexados en ElasticSearch por lo que podemos considerarlo como un plugin de Elasticsearch
 
 La combinación de Elasticsearch, Logstash y Kibana (también conocida como pila ELK o pila Elastic) están disponibles como productos o servicios en Elastic. Logstash proporciona un flujo de entrada a Elastic para el almacenamiento y búsqueda, y Kibana accede a los datos para realizar las visualizaciones.
 
 ![ELK Image](https://raw.githubusercontent.com/tomas-teston/plugin-eskid3/master/public/img/elkstack.png)
 
-## Motivación
+# Motivación
 
 Kibana es una herramienta ideal para la visualización y análisis de datos pero por defecto Kibana no proporciona una gran variedad de visualizaciones.
 
