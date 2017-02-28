@@ -80,4 +80,119 @@ var vsFactory = Private(require('./lib/vis_bar'));
 var vs = vsFactory.createVis("bar");
 ```
 
+Se programa el filtrado que se utiliza para localizar el contenido de los datos dentro de la respuesta que devuelve Elasticsearch ya que devuelve un objeto con más contenido y solo nos interesa (por el momento) los datos ofrecidos por las agregaciones. Se guarda en la variable **$scope.vis.aggs.bySchemaName['tags'][0]** la clave donde se encuentran estos datos dentro de nuestro array de objetos.
+
+```javascript
+$scope.filter = function(tag) {
+	// Añadir un nuevo filtro a través del gestor de filtros
+	filterManager.add(
+		// El campo para filtrar, podemos obtenerlo desde la configuración
+		$scope.vis.aggs.bySchemaName['tags'][0].params.field,
+		// The value to filter for, we will read out the bucket key from the tag
+		// El valor para filtrar, leeremos la clave del cubo de la etiqueta
+		tag.label,
+		// Whether the filter is negated. If you want to create a negated filter pass '-' here
+		null,
+		// The index pattern for the filter
+		$scope.vis.indexPattern.title
+	);
+};
+```
+
+El siguiente paso es programar la recogida de datos que devuelve Elasticsearch al realizar una consulta. Para realizar esto se dispone de un método especial de Angular llamado **$watch** proporcionado por **$scope**. Este método espera a que haya una modificación de una variable y si esta variable es la que proporciona Kibana para devolver los datos de Elasticsearch (**“esResponse”**) tendremos localizados los datos dentro del controlador. En esta función se utiliza el filtro programado anteriormente para localizar la posición del bucket y acceder a los datos:
+
+```javascript
+$scope.$watch('esResponse', function(resp) {
+	if (!resp) {
+		$scope.tags = null;
+		return;
+	}
+	// Retrieve the id of the configured tags aggregation
+	var tagsAggId = $scope.vis.aggs.bySchemaName['tags'][0].id;
+	// Retrieve the metrics aggregation configured
+	var metricsAgg = $scope.vis.aggs.bySchemaName['tagsize'][0];
+	// Get the buckets of that aggregation
+	var buckets = resp.aggregations[tagsAggId].buckets;
+
+	var min = Number.MAX_VALUE,
+	max = - Number.MAX_VALUE;
+	// Transform all buckets into tag objects
+	/*$scope.tags*/ var data = buckets.map(function(bucket) {
+	// Use the getValue function of the aggregation to get the value of a bucket
+		var value = metricsAgg.getValue(bucket);
+		// Finding the minimum and maximum value of all buckets
+		min = Math.min(min, value);
+		max = Math.max(max, value);
+		return {
+			label: bucket.key,
+			value: value
+		};
+	});
+	vs.updateData(data);
+	vs.render(this);
+	// Calculate the font size for each tag
+	/*$scope.tags = $scope.tags.map(function(tag) {
+		tag.fontSize = (tag.value - min) / (max - min) * (maxFontSize - minFontSize) + minFontSize;
+		return tag;
+	});*/
+});
+```
+
+Una vez se tienen los datos cargados podemos dárselos a un objeto de visualización para que se encargue de imprimirla por pantalla.
+
+```javascript
+vs.updateData(data);
+vs.render(this);
+```
+
+# 4. Objeto para visualizar con D3.js
+
+Una vez se hacen los pasos anteriores se tendrían cargados los datos en un objeto el cual tiene disponible la librería D3.js: **[lib/vis_bar.js](https://github.com/tomas-teston/plugin-eskid3/blob/master/public/lib/vis_bar.js)**.
+
+Para poder realizar la visualización se **da formato a los datos** y se pasan a la función **"data"** que D3 utiliza para enlazarlos con la visualización.
+
+
+# 5. Ejecutando el plugin en Kibana
+
+Para probar que todo funciona correctamente utilizando una terminal nos posicionamos en la carpeta del proyecto y ejecutamos el comando: `npm start` (Se da por hecho que Elasticsearch está ejecutandose antes de lanzar el comando).
+
+A continuación, se coloca en la URL de nuestro navegador la siguiente dirección: `localhost:5601`. Debería devolver lo siguiente:
+
+```
+> plugin-eskid3@6.0.0 start /Users/Tomas/Desktop/Organizador/TFG/plugin-eskid3
+> plugin-helpers start
+
+ watching for changes  (295 files)
+  log   [21:06:52.234] [info][listening] basePath Proxy running at https://localhost:5601/dgh
+optmzr    log   [21:06:56.352] [info][status][ui settings] Status changed from uninitialized to disabled - uiSettings.enabled config is set to `false`
+server    log   [21:06:56.392] [info][optimize] Waiting for optimizer completion
+optmzr    log   [21:06:56.464] [info][optimize] Lazy optimization of bundles for kibana, timelion, sense-tests and status_page ready
+optmzr    log   [21:06:56.509] [info] Plugin initialization disabled.
+optmzr    log   [21:06:56.573] [info][optimize] Lazy optimization started
+server    log   [21:06:56.584] [info][status][plugin:kibana@6.0.0-alpha1] Status changed from uninitialized to green - Ready
+server    log   [21:06:56.643] [info][status][plugin:elasticsearch@6.0.0-alpha1] Status changed from uninitialized to yellow - Waiting for Elasticsearch
+server    log   [21:06:56.691] [info][status][plugin:console@6.0.0-alpha1] Status changed from uninitialized to green - Ready
+server    log   [21:06:57.137] [info][status][plugin:timelion@6.0.0-alpha1] Status changed from uninitialized to green - Ready
+server    log   [21:06:57.157] [info][listening] Server running at https://localhost:5603
+server    log   [21:06:57.159] [info][status][ui settings] Status changed from uninitialized to yellow - Elasticsearch plugin is yellow
+server    log   [21:06:57.187] [info][status][plugin:elasticsearch@6.0.0-alpha1] Status changed from yellow to green - Kibana index ready
+server    log   [21:06:57.188] [info][status][ui settings] Status changed from yellow to green - Ready
+```
+
+Se accede al apartado de visualizaciones en el menú de Kibana. Dentro de este panel debería aparecer la visualización que se acaba de crear.
+
+![Imagen plugin ejemplo](https://github.com/tomas-teston/plugin-eskid3/blob/master/public/img/plugin_ejemplo.png)
+
+Se selecciona el index "Shakespeare" y en el siguiente panel se introduce un tipo de métrica y dos agregaciones dentro de los "buckets" de tipo "terms":
+
+1. Field: speaker.
+2. Field: line_id.
+
+El resultados debería enseñar una gráfica en la que se muestra los 5 "Speakers" en la que más lineas aparecen.
+
+![Solución plugin 1](https://github.com/tomas-teston/plugin-eskid3/blob/master/public/img/solucion_ejemplo_1.png)
+
+
+
+
 
