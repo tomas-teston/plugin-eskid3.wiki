@@ -3,7 +3,7 @@ Kibana es un proyecto Open Source perteneciente a Elastic. Esta herramienta nos 
 
 Tanto Elasticsearch como Kibana están disponibles como productos o servicios en [Elastic](https://www.elastic.co/products). 
 
-![ELK Image](https://raw.githubusercontent.com/tomas-teston/plugin-eskid3/master/public/img/elkstack.png)
+![EK Image](https://github.com/tomas-teston/plugin-eskid3/blob/master/public/img/ekstack.png)
 
 # Motivación
 
