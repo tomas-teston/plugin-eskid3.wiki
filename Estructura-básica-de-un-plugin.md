@@ -208,12 +208,5 @@ Se accede al apartado de visualizaciones en el menú de Kibana. Dentro de este p
 
 ![Imagen plugin ejemplo](https://github.com/tomas-teston/plugin-eskid3/blob/master/public/img/plugin_ejemplo.png)
 
-Se selecciona el index "Shakespeare" y en el siguiente panel se introduce un tipo de métrica y dos agregaciones dentro de los "buckets" de tipo "terms":
-
-1. Field: speaker.
-2. Field: line_id.
-
-El resultados debería enseñar una gráfica en la que se muestra los 5 "Speakers" en la que más lineas aparecen.
-
-![Solución plugin 1](https://github.com/tomas-teston/plugin-eskid3/blob/master/public/img/solucion_ejemplo_1.png)
+Se selecciona el index "Shakespeare" y en el siguiente panel se introduce un tipo de métrica y las agregaciones dentro de los "buckets". Al ejecutarlo nuestro plugin recibirá los datos y mostrará la visualización que hayamos programado con D3.js
 
