@@ -4,8 +4,6 @@ Comenzamos a detallar cómo crear y desarrollar la estructura de un plugin para 
 
 Todos los plugins son módulos npm por lo tanto, necesitamos al menos dos archivos: [package.json](https://github.com/tomas-teston/plugin-eskid3/blob/master/package.json) e [index.js](https://github.com/tomas-teston/plugin-eskid3/blob/master/index.js)
 
-
-
 ## Package.json
 
 Es necesario colocar un archivo con nombre [package.json](https://github.com/tomas-teston/plugin-eskid3/blob/master/package.json) en la raíz del proyecto ya que es un archivo frecuente en proyectos que funcionan bajo npm. En él se especifica el nombre del plugin y también es aconsejable colocar una versión.
@@ -108,8 +106,8 @@ Al comienzo del controlador se realiza una petición de un filterManager con Req
 
 ```javascript
 var filterManager = Private(require('ui/filter_manager'));
-var vsFactory = Private(require('./lib/vis_bar'));
-var vs = vsFactory.createVis("bar");
+var vsFactory = Private(require('./lib/vis_d3js'));
+var vs = vsFactory.createVis("vis_d3");
 ```
 
 Se programa el filtrado que se utiliza para localizar el contenido de los datos dentro de la respuesta que devuelve Elasticsearch ya que devuelve un objeto con más contenido y solo nos interesa (por el momento) los datos ofrecidos por las agregaciones. Se guarda en la variable **$scope.vis.aggs.bySchemaName['tags'][0]** la clave donde se encuentran estos datos dentro de nuestro array de objetos.
@@ -162,11 +160,6 @@ $scope.$watch('esResponse', function(resp) {
 	});
 	vs.updateData(data);
 	vs.render(this);
-	// Calculate the font size for each tag
-	/*$scope.tags = $scope.tags.map(function(tag) {
-		tag.fontSize = (tag.value - min) / (max - min) * (maxFontSize - minFontSize) + minFontSize;
-		return tag;
-	});*/
 });
 ```
 
@@ -179,7 +172,7 @@ vs.render(this);
 
 # 4. Objeto para visualizar con D3.js
 
-Una vez se hacen los pasos anteriores se tendrían cargados los datos en un objeto el cual tiene disponible la librería D3.js: **[lib/vis_bar.js](https://github.com/tomas-teston/plugin-eskid3/blob/master/public/lib/vis_bar.js)**.
+Una vez se hacen los pasos anteriores se tendrían cargados los datos en un objeto el cual tiene disponible la librería D3.js: **[lib/vis_d3.js](https://github.com/tomas-teston/plugin-eskid3/blob/master/public/lib/vis_d3.js)**.
 
 Para poder realizar la visualización se **da formato a los datos** y se pasan a la función **"data"** que D3 utiliza para enlazarlos con la visualización.
 
