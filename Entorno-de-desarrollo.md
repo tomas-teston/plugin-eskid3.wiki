@@ -21,6 +21,7 @@ Para este proyecto se utilizo la siguiente configuración:
 # **Preparación del entorno**
 En este apartado se describe que procedimientos hay que seguir para tener listo todo lo necesario para comenzar a desarrollar plugins en Kibana.
 
+***
 >__NOTA IMPORTANTE:__ El nombre del plugin utilizado es plugin-eskid3. Si desea cambiarlo sustituya en TODOS los archivos que aparezca por el que deseemos.
 ***
 
