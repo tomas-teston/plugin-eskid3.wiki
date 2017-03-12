@@ -1,6 +1,6 @@
 Comenzamos a detallar cómo crear y desarrollar la estructura de un plugin para Kibana. Los pasos a seguir son los siguientes:
 
-# 1. Registar la visualización
+# 1. Registrar la visualización
 
 Todos los plugins son módulos npm por lo tanto, necesitamos al menos dos archivos: [package.json](https://github.com/tomas-teston/plugin-eskid3/blob/master/package.json) e [index.js](https://github.com/tomas-teston/plugin-eskid3/blob/master/index.js)
 
