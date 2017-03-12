@@ -21,6 +21,9 @@ Para este proyecto se utilizo la siguiente configuración:
 # **Preparación del entorno**
 En este apartado se describe que procedimientos hay que seguir para tener listo todo lo necesario para comenzar a desarrollar plugins en Kibana.
 
+>__NOTA IMPORTANTE:__ El nombre del plugin utilizado es plugin-eskid3. Si desea cambiarlo sustituya en TODOS los archivos que aparezca por el que deseemos.
+***
+
 ## Descargar Kibana
 Para poder desarrollar plugins es necesario tener una instancia local de Kibana instalada en local. La versión de Kibana que se utiliza en este proyecto para desarrollar las pruebas es la 6.0.0 disponible en el repositorio GitHub de [elastic/kibana](https://github.com/elastic/kibana/). Clonamos el proyecto utilizando Git (`git clon [URL PROYECTO GITHUB]`) o descargando el .zip directamente.
 
