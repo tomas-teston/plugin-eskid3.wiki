@@ -20,13 +20,13 @@ El segundo archivo que es obligatorio es el index.js el cual contiene el módulo
 
 El objeto uiExports describe qué extensión se utiliza para nuestro plugin. En este caso solo se utiliza una visualización  (visTypes) pero se pueden registrar varios tipos de visualización. La cadena que se introduce dentro de la matriz se pasará a RequireJS para la resolución de dependencias. RequireJs las resolverá dentro de nuestra carpeta public del plugin donde se puede hacer referencia a cualquier archivo que se desee.
 
-```javascript
- uiExports: {
-     visTypes: ['plugins/plugin-eskid3/plugin-eskid3']
- }
+```json
+uiExports: {
+    visTypes: ['plugins/plugin-eskid3/plugin-eskid3']
+}
 ```
 
->Además de estos dos archivos que forman la estructura básica de un plugin en Kibana, también se suele incorporar una carpeta con nombre “public” en el que se incluyen todos los archivos que no se ejecutarán en el servidor pero que son transferidos al navegador del cliente.
+Además de estos dos archivos que forman la estructura básica de un plugin en Kibana, también se suele incorporar una carpeta con nombre “public” en el que se incluyen todos los archivos que no se ejecutarán en el servidor pero que son transferidos al navegador del cliente.
 
 ### Yeoman Generator
 
