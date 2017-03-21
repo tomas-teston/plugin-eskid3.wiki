@@ -8,4 +8,4 @@ Selecciona uno de los siguientes apartados para comenzar:
 [![Estructura básica plugin](https://github.com/tomas-teston/plugin-eskid3/blob/master/public/img/estructura-basica-wiki.jpg)
 ](https://github.com/tomas-teston/plugin-eskid3/wiki/Estructura-b%C3%A1sica-de-un-plugin)
 [![Yeoman generator plugin](https://github.com/tomas-teston/plugin-eskid3/blob/master/public/img/yeoman-icon-wiki-v2.jpg)
-](https://github.com/tomas-teston/plugin-eskid3/wiki/Estructura-b%C3%A1sica-de-un-plugin)
+](https://github.com/tomas-teston/plugin-eskid3/wiki/Estructura-b%C3%A1sica-de-un-plugin#yeoman-generator)
