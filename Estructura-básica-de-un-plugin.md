@@ -183,7 +183,7 @@ Para probar que todo funciona correctamente utilizando una terminal nos posicion
 
 A continuación, se coloca en la URL del navegador la siguiente dirección: `localhost:5601`. Debería devolver lo siguiente:
 
-```
+```BASH
 > plugin-eskid3@6.0.0 start /Users/Tomas/Desktop/Organizador/TFG/plugin-eskid3
 > plugin-helpers start
 
