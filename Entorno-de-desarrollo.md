@@ -32,7 +32,7 @@ Para poder desarrollar plugins es necesario tener una instancia local de Kibana 
 Después de descargar Kibana se instalan las dependencias descritas en el archivo 'package.json' en el apartado `devDependencies` utilizando Node Package Manager (NPM) para que Kibana funcione correctamente. Para ello ejecutamos el siguiente comando: `npm install`
 
 ## Poniendo en marcha la versión de Elasticsearch apropiada
-El proyecto de Kibana que nos hemos descargado nos permite descargar la versión de Elasticsearch adecuada. Para poder descargarla basta con situarse con la terminal en la carpeta del proyecto y ejecutar el siguiente comando: `npm run elasticsearch`.
+El proyecto de Kibana descargado permite descargar la versión de Elasticsearch adecuada. Para poder descargarla basta con situarse con la terminal en la carpeta del proyecto y ejecutar el siguiente comando: `npm run elasticsearch`.
 
 Este comando no solo descarga Elasticsearch si no que lo ejecuta. Para comprobar que todo está funcionando correctamente accedemos a la siguiente dirección con nuestro navegador: http://localhost:9200. Si todo ha ido bien devolverá lo siguiente:
 
@@ -82,7 +82,7 @@ yellow open   shakespeare           5   1     111396            0     17.6mb
 ```
 
 ## Seleccionando un index en Kibana.
-Para poder seleccionar un index en Kibana tenemos que iniciar Kibana. Para ello, se selecciona la carpeta Kibana/bin y se ejecuta el archivo con nombre “Kibana” (Se da por hecho que Elasticsearch está lanzado antes de ejecutar Kibana). Debería devolver lo siguiente (Nota: es un proceso que suele tardar varios minutos):
+Para poder seleccionar un index en Kibana se inicia Kibana. Para ello, se selecciona la carpeta Kibana/bin y se ejecuta el archivo con nombre “Kibana” (Se da por hecho que Elasticsearch está lanzado antes de ejecutar Kibana). Debería devolver lo siguiente (Nota: es un proceso que suele tardar varios minutos):
 
 ```
   log   [18:52:02.469] [info][optimize] Optimizing and caching bundles for kibana, timelion, sense-tests and status_page. This may take a few minutes
@@ -97,7 +97,7 @@ Para poder seleccionar un index en Kibana tenemos que iniciar Kibana. Para ello,
   log   [18:53:33.431] [info][status][ui settings] Status changed from yellow to green - Ready
 ```
 
-Para arrancar Kibana se accede a la siguiente URL: `localhost:5601`. Se muestra el panel de Kibana en el navegador. Para definir el índice en Kibana se accede a la opción "management" en el menú situado en la parte izquierda del panel. Dentro de "management" se selecciona "Index Patterns" y posteriormente el botón "add new". Se coloca en "Index name or pattern" el nombre del index que se creo anteriormente y se deshabilita la opción "Index contains time-based events".
+Para arrancar Kibana se accede a la siguiente URL: `localhost:5601`. Se muestra el panel de Kibana en el navegador. Para definir el índice en Kibana se accede a la opción `management` en el menú situado en la parte izquierda del panel. Dentro de `management` se selecciona `Index Patterns` y posteriormente el botón `add new`. Se coloca en `Index name or pattern` el nombre del `index` que se creo anteriormente y se deshabilita la opción `Index contains time-based events`.
 
 ***
 >NOTA: Cuando se define un índice debe coincidir con el nombre que se le dio en Elasticsearch (y por lo tanto debe existir). Además, el índice debe contener datos.
