@@ -30,7 +30,7 @@ Además de estos dos archivos que forman la estructura básica de un plugin en K
 
 ### Yeoman Generator
 
-Este sistema es capaz de generar un nuevo proyecto de [multiples tipos](http://yeoman.io/generators/) de una forma fácil e intuitiva con una [simple configuración](http://yeoman.io/learning/) en nuestro sistema. Entre los posibles proyectos que podemos generar se encuentra [plugins para kibana](https://github.com/elastic/generator-kibana-plugin#readme) que es realmente útil para crear con una estructura básica de un plugin en muy poco tiempo.
+Este sistema es capaz de generar un nuevo proyecto de [multiples tipos](http://yeoman.io/generators/) de una forma fácil e intuitiva con una [simple configuración](http://yeoman.io/learning/) en nuestro sistema. Entre los posibles proyectos que podemos generar se encuentra [plugins para kibana](https://github.com/elastic/generator-kibana-plugin#readme) que es realmente útil para crear con una estructura básica de un plugin en muy poco tiempo y con el mínimo esfuerzo.
 
 ### Tipos de plugin
 
