@@ -29,7 +29,7 @@ En este apartado se describe que procedimientos hay que seguir para tener listo 
 Para poder desarrollar plugins es necesario tener una instancia local de Kibana instalada en local. La versión de Kibana que se utiliza en este proyecto para desarrollar las pruebas es la 6.0.0 disponible en el repositorio GitHub de [elastic/kibana](https://github.com/elastic/kibana/). Clonamos el proyecto utilizando Git (`git clon [URL PROYECTO GITHUB]`) o descargando el .zip directamente.
 
 ## Instalar las dependencias en Kibana
-Después de descargar Kibana se instalan las dependencias descritas en el archivo 'package.json' en el apartado 'devDependencies' utilizando Node Package Manager (NPM) para que Kibana funcione correctamente. Para ello ejecutamos el siguiente comando: `npm instalo`
+Después de descargar Kibana se instalan las dependencias descritas en el archivo 'package.json' en el apartado `devDependencies` utilizando Node Package Manager (NPM) para que Kibana funcione correctamente. Para ello ejecutamos el siguiente comando: `npm instalo`
 
 ## Poniendo en marcha la versión de Elasticsearch apropiada
 El proyecto de Kibana que nos hemos descargado nos permite descargar la versión de Elasticsearch adecuada. Para poder descargarla basta con situarse con la terminal en la carpeta del proyecto y ejecutar el siguiente comando: `npm run elasticsearch`.
