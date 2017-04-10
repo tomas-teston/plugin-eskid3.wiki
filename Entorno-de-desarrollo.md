@@ -82,7 +82,7 @@ yellow open   shakespeare           5   1     111396            0     17.6mb
 ```
 
 ## Seleccionando un index en Kibana.
-Para poder seleccionar un index en Kibana se inicia Kibana. Para ello, se selecciona la carpeta Kibana/bin y se ejecuta el archivo con nombre “Kibana” (Se da por hecho que Elasticsearch está lanzado antes de ejecutar Kibana). Debería devolver lo siguiente (Nota: es un proceso que suele tardar varios minutos):
+Para poder seleccionar un index en Kibana se tiene que lanzar Kibana. Para ello, se selecciona la carpeta Kibana/bin y se ejecuta el archivo con nombre “Kibana” (Se da por hecho que Elasticsearch está lanzado antes de ejecutar Kibana). Debería devolver lo siguiente (Nota: es un proceso que suele tardar varios minutos):
 
 ```
   log   [18:52:02.469] [info][optimize] Optimizing and caching bundles for kibana, timelion, sense-tests and status_page. This may take a few minutes
