@@ -79,7 +79,7 @@ Después se define la configuración de la visualización en la función proveed
 
 Y, por último, registrar la función proveedora en el registro de `vis_types:` 
 ```javascript
-(“require('ui/registry/vis_types').register(ClockProvider);”)
+(“require('ui/registry/vis_types').register(plugin-eskid3);”)
 ```
 
 # 3. Programar el controlador
