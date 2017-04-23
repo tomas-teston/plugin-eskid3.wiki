@@ -67,7 +67,7 @@ Después se define la configuración de la visualización en la función proveed
 
 * El campo **`name`** es el identificador interno utilizado para hacer referencia a dicha visualización. Este identificador debe ser único a nivel mundial por eso es importante meterle prefijos al nombre.
 
-* Los campos **`tittle`** y **`description`** , como su propio nombre índica, son el título y la descripción que aparecerán en el panel de Kibana.
+* Los campos **`tittle`** y **`description`** , como su propio nombre indica, son el título y la descripción que aparecerán en el panel de Kibana.
 
 * El campo **`icon`** es el icono que se muestra en el panel de Kibana. Debe ser un nombre de clase de entre el listado que nos proporciona la fuente [Font awesome](http://fontawesome.io/icons/).
 
