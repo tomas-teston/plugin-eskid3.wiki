@@ -56,7 +56,7 @@ Este comando no solo descarga Elasticsearch si no que lo ejecuta. Para comprobar
 Antes de introducir datos en Elasticsearch se necesita crear un índice (índex) en el que se introducirán los datos. Para hacer esto se realiza una asignación del esquema de los datos que tendrá el índice (en este caso se mapea de forma explícita los siguientes campos: “speaker” y “play_name”) realizando una petición HTTP a Elasticsearch (se da por hecho que está lanzado Elasticsearch) con CURL ejecutando el siguiente comando:
 
 ```JSON
-curl -XPUT http://localhost:9200/shakespeare -d '
+curl -H 'Content-Type: application/json' -XPUT http://localhost:9200/shakespeare -d '
 {
  "mappings" : {
   "_default_" : {
@@ -68,10 +68,11 @@ curl -XPUT http://localhost:9200/shakespeare -d '
    }
   }
  }
-}';
+}
+';
 ```
 
-A continuación, se carga la muestra de ejemplo que nos proporciona Kibana ([Shakespeare.json](https://download.elastic.co/demos/kibana/gettingstarted/shakespeare.json)). Para eso se realiza una petición HTTP a Elasticsearch con los datos que se han descargado ejecutando el siguiente comando en la terminal: `curl - XPUT localhost : 9200 / _bulk -- data - binary @shakespeare `
+A continuación, se carga la muestra de ejemplo que nos proporciona Kibana ([Shakespeare.json](https://download.elastic.co/demos/kibana/gettingstarted/shakespeare.json)). Para eso se realiza una petición HTTP a Elasticsearch con los datos que se han descargado ejecutando el siguiente comando en la terminal: `curl -H 'Content-Type: application/x-ndjson' -XPOST 'localhost:9200/shakespeare/_bulk?pretty' --data-binary @shakespeare.json `
 
 Para comprobar que todo ha ido correctamente se ejecuta el siguiente comando en la terminal: `curl 'localhost:9200/_cat/indices?v'`. Debería devolver lo siguiente (en el que aparece el index shakespeare creado):
 
