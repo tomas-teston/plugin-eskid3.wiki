@@ -33,6 +33,7 @@ Después de descargar Kibana se instalan las dependencias descritas en el archiv
 
 ***
 >NOTA: Hay que instalar aparte la dependencia con la librería D3.js con el comando `npm install d3v4 --save`.
+***
 
 ## Poniendo en marcha la versión de Elasticsearch apropiada
 El proyecto de Kibana descargado permite descargar la versión de Elasticsearch adecuada. Para poder descargarla basta con situarse con la terminal en la carpeta del proyecto y ejecutar el siguiente comando: `npm run elasticsearch`.
