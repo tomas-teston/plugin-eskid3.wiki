@@ -31,6 +31,9 @@ Para poder desarrollar plugins es necesario tener una instancia local de Kibana 
 ## Instalar las dependencias en Kibana
 Después de descargar Kibana se instalan las dependencias descritas en el archivo 'package.json' en el apartado `devDependencies` utilizando Node Package Manager (NPM) para que Kibana funcione correctamente. Para ello ejecutamos el siguiente comando: `npm install`
 
+***
+>NOTA: Hay que instalar aparte la dependencia con la librería D3.js con el comando `npm install d3v4 --save`.
+
 ## Poniendo en marcha la versión de Elasticsearch apropiada
 El proyecto de Kibana descargado permite descargar la versión de Elasticsearch adecuada. Para poder descargarla basta con situarse con la terminal en la carpeta del proyecto y ejecutar el siguiente comando: `npm run elasticsearch`.
 
